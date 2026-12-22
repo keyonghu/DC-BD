@@ -1,0 +1,50 @@
+# DC-BD configuration for LS-100 (50-class, 10-session, 5-shot FFCAC)
+
+seed: 1
+
+paths:
+  results_dir: "./results"
+  audioset_ckpt: "./weights/audioset_10_10_0.4593.pth"
+
+dataset:
+  name: "ls-100"
+  path: "./data/librispeech_fscil"
+  segments_dir: "100spks_segments"
+  sample_rate: 16000
+  n_mels: 128
+  n_fft: 400
+  hop_length: 160
+  fmax: 8000
+  input_tdim: 201        # 2 s @ 16 kHz -> 201 frames
+  fold_split:
+    train: "librispeech_fscil_train.csv"
+    test: "librispeech_fscil_test.csv"
+
+protocol:
+  k_shot: 5
+  class_split: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5]   # 50 classes across 10 sessions
+
+model:
+  fstride: 10
+  tstride: 10
+  input_fdim: 128
+  label_dim: 527
+  pool_mode: "mean_std"  # "mean" (768-dim) | "mean_std" (1536-dim, TSP)
+  pool_norm: true        # Block-wise L2 normalization + sqrt(768) scaling
+
+dc:
+  cov_scale: 2.5         # Pooled covariance scale (alpha_s)
+  alpha: 1.0e-5          # Diagonal stability floor
+  k_neighbors: 1         # Self-centered shrinkage (1 = nearest class mean, i.e., own mean)
+  samples_per_support: 4800   # Virtual samples per support (M)
+  knn_k: 80              # Local k-NN neighbor count (k)
+  seed: 0                # Fixed sampling seed across episodes
+
+decode:
+  mode: "balanced"       # "argmax" | "balanced" (log-domain Sinkhorn OT)
+  temperature: 0.15      # Entropic regularization temperature (epsilon)
+  iters: 30              # Sinkhorn iterations
+
+multi_run:
+  runs: 100              # MAR "average of 100 tests" protocol
+  report_std: true       # Sample standard deviation (ddof=1)

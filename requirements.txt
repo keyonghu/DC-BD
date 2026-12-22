@@ -1,0 +1,11 @@
+torch>=2.0
+timm~=0.9.16        # AST requires timm 0.9.x (deit models were removed in 1.0+)
+torchlibrosa
+librosa
+soundfile           # audio I/O backend used by librosa
+scipy               # signal processing dependency of librosa
+numpy
+pandas
+pyyaml
+tqdm
+wget
