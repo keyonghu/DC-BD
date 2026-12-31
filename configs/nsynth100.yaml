@@ -36,7 +36,6 @@ model:
 dc:
   cov_scale: 2.5         # Pooled covariance scale (alpha_s)
   alpha: 1.0e-5          # Diagonal stability floor
-  k_neighbors: 1         # Self-centered shrinkage (1 = nearest class mean, i.e., own mean)
   samples_per_support: 4800   # Virtual samples per support (M)
   knn_k: 80              # Local k-NN neighbor count (k)
   seed: 0                # Fixed sampling seed across episodes

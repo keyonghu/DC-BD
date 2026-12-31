@@ -112,7 +112,6 @@ def evaluate_episode(dm, feat_cache, cfg, support_paths, support_labels, distanc
         distance=distance,
         cov_scale=dc_cfg["cov_scale"],
         alpha=dc_cfg["alpha"],
-        k_neighbors=dc_cfg["k_neighbors"],
         samples_per_support=dc_cfg["samples_per_support"],
         knn_k=dc_cfg["knn_k"],
         dc_seed=dc_cfg["seed"],
